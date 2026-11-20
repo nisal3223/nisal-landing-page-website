@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { margin: 0; background: #0c0d0b; color: #bab8b2; }
+  * { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #e6bf70; color: #17150f; }
+  :focus-visible { outline: 3px solid #e6bf70; outline-offset: 5px; }
+  input, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .section-shell { @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8; }
+  .section-heading { @apply text-[2rem] font-bold leading-[1.22] tracking-[-0.045em] text-ink sm:text-[2.5rem]; }
+  .gradient-text { @apply bg-gradient-to-r from-[#F6DEA5] via-brand to-[#D4A64F] bg-clip-text text-transparent; }
+  .primary-button { @apply flex min-h-14 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#F1D18C] to-[#D4A64F] px-6 py-4 text-center text-base font-bold leading-6 text-[#211b0e] shadow-[0_7px_28px_-12px_#e6bf7066] transition-shadow hover:shadow-[0_8px_32px_-8px_#e6bf7070] disabled:cursor-wait disabled:opacity-70 sm:px-8; }
+  .whatsapp-button { @apply inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-[#25D366] px-4 py-4 text-base font-bold text-[#073B20] transition-colors hover:bg-[#54df87] sm:w-auto sm:px-8; }
+  .icon-tile { @apply flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/5 text-brand; }
+  .field-label { @apply mb-2 block text-sm font-semibold leading-6 text-ink; }
+  .form-input { @apply block min-h-14 w-full rounded-xl border border-[#3b382f] bg-[#10110f] px-4 text-base leading-6 text-ink outline-none transition-colors placeholder:text-[#8f9088] focus:border-brand focus:bg-[#141510] focus:ring-4 focus:ring-brand/10; }
+  .form-input[aria-invalid="true"] { @apply border-red-400; }
+  .field-error { @apply mt-2 text-sm leading-6 text-red-300; }
+}
+
+.hero { background: radial-gradient(ellipse 58% 70% at 50% 24%, #c49b4718 0%, #c49b4706 55%, transparent 100%); }
+.hero-grid { background-image: linear-gradient(#e6bf7008 1px, transparent 1px), linear-gradient(90deg, #e6bf7008 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 50% 55% at center, #000, transparent); }
+.hero-enter { animation: hero-reveal 650ms ease-out both; }
+.headline-zoom { transform-origin: center; animation: headline-breathe 4.8s cubic-bezier(0.45, 0, 0.55, 1) 650ms infinite; }
+.thank-you-bg { background: radial-gradient(ellipse 65% 40% at 50% 10%, #e6bf700c, transparent); }
+.video-frame { background: radial-gradient(ellipse at center, #d1aa4c14, transparent 70%), linear-gradient(135deg, #1b1c17, #10110f); }
+.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes hero-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes headline-breathe { 0%, 100% { transform: scale(1); } 25%, 75% { transform: scale(0.98); } 50% { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-enter, .headline-zoom { animation: none; } *, *::before, *::after { transition: none !important; } }

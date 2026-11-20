@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-dev/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.vercel/
+qa-results/
+npm-debug.log*
