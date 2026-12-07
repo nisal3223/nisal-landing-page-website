@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import MetaPixel from "@/components/MetaPixel";
 import { config } from "@/lib/config";
 import "./globals.css";
 
@@ -26,5 +27,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${jakarta.variable} font-sans antialiased`}>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body className={`${jakarta.variable} font-sans antialiased`}>
+        <MetaPixel />
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1152480930760506&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+        {children}
+      </body>
+    </html>
+  );
 }
