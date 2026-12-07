@@ -28,6 +28,12 @@
 .hero-grid { background-image: linear-gradient(#e6bf7008 1px, transparent 1px), linear-gradient(90deg, #e6bf7008 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 50% 55% at center, #000, transparent); }
 .hero-enter { animation: hero-reveal 650ms ease-out both; }
 .headline-zoom { transform-origin: center; animation: headline-breathe 4.8s cubic-bezier(0.45, 0, 0.55, 1) 650ms infinite; }
+.plan-halo { position: absolute; inset: 10% -5%; border-radius: 50%; background: radial-gradient(ellipse, #d3a54c26, transparent 68%); }
+.plan-preview { overflow: clip; }
+.plan-paper { transform: rotate(-3deg); }
+.plan-paper-back { position: absolute; inset: 5px -5px -6px 7px; z-index: -1; border: 1px solid #e7d7b0; border-radius: 3px 16px 16px 3px; background: #cabc9b; transform: rotate(6deg); }
+.plan-cover { background: linear-gradient(110deg, #ede4ce, #fff9ec 45%, #eee4cb); box-shadow: 0 24px 60px -15px #000a, 0 1px 0 #fff9 inset; }
+@media (min-width: 1024px) { .headline-zoom { transform-origin: left center; } }
 .thank-you-bg { background: radial-gradient(ellipse 65% 40% at 50% 10%, #e6bf700c, transparent); }
 .video-frame { background: radial-gradient(ellipse at center, #d1aa4c14, transparent 70%), linear-gradient(135deg, #1b1c17, #10110f); }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
