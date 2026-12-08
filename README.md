@@ -13,7 +13,7 @@ npm run dev
 ```
 
 On PowerShell, copy the environment file with `Copy-Item .env.example .env.local`.
-Open http://localhost:3000. The supplied logo is stored at `public/logo.png`.
+Open http://localhost:3000. The shared full-width header uses the original supplied `public/logo.png` on a warm gold background for readable contrast.
 
 ## Connect the form and video
 
