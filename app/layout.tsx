@@ -36,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             height="1"
             width="1"
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1152480930760506&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1365361992268243&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>

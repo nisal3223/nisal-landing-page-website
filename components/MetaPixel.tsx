@@ -4,7 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const PIXEL_ID = "1152480930760506";
+const PIXEL_ID = "1365361992268243";
 
 export default function MetaPixel() {
   const pathname = usePathname();
