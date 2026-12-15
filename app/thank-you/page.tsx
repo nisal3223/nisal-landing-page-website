@@ -17,17 +17,19 @@ const steps = [
 
 export default function ThankYou() {
   return (
-    <><Header /><main className="thank-you-bg px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+    <><Header /><main className="thank-you-bg px-5 pb-16 pt-6 sm:px-8 sm:pb-24 sm:pt-16">
       <div className="mx-auto max-w-[960px]">
         <div className="mx-auto max-w-[740px] text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-brand/35 bg-brand/10 text-brand"><Icon name="check" className="h-8 w-8" /></span>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Consultation requested</p>
+          <div className="flex items-center justify-center gap-2 sm:flex-col sm:gap-6">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-brand/35 bg-brand/10 text-brand sm:h-16 sm:w-16"><Icon name="check" className="h-4 w-4 sm:h-8 sm:w-8" /></span>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Consultation requested</p>
+          </div>
           <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.18] tracking-[-0.045em] text-ink sm:text-5xl"><span className="gradient-text">Congratulations!</span><br />Your next step starts here.</h1>
-          <p className="mx-auto mt-6 max-w-[620px] text-base leading-8 text-body sm:text-lg">Your free consultation request is in. We will message you on WhatsApp to confirm a time for your 1-hour AI marketing consultation and personalized 10-day marketing plan.</p>
         </div>
-        <section aria-labelledby="welcome-title" className="mx-auto mt-12 max-w-[820px]">
-          <h2 id="welcome-title" className="mb-5 text-center text-xl font-semibold tracking-tight text-ink sm:text-2xl">A personal welcome from Digital Nisal</h2>
+        <section aria-labelledby="welcome-title" className="mx-auto mt-5 max-w-[820px] sm:mt-8">
+          <h2 id="welcome-title" className="mb-3 text-center text-lg font-semibold tracking-tight text-ink sm:mb-5 sm:text-2xl">A personal welcome from Digital Nisal</h2>
           <VideoEmbed />
+          <p className="mx-auto mt-6 max-w-[620px] text-center text-base leading-8 text-body sm:text-lg">Your free consultation request is in. We will message you on WhatsApp to confirm a time for your 1-hour AI marketing consultation and personalized 10-day marketing plan.</p>
         </section>
         <section aria-labelledby="next-title" className="mt-12 rounded-[1.75rem] border border-line bg-mist p-6 sm:p-9">
           <h2 id="next-title" className="text-2xl font-bold tracking-tight text-ink">What happens next</h2>
