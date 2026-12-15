@@ -1,12 +1,51 @@
-import { config } from "@/lib/config";
-import { getVimeoEmbedUrl } from "@/lib/vimeo";
-import Icon from "./Icon";
+"use client";
+
+import { useRef, useState } from "react";
 
 export default function VideoEmbed() {
-  const src = getVimeoEmbedUrl(config.vimeoUrl);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function playWelcome() {
+    const video = videoRef.current;
+    if (!video) return;
+    try {
+      await video.play();
+      video.focus();
+    } catch {
+      setFailed(true);
+    }
+  }
+
   return (
-    <div className="video-frame aspect-video overflow-hidden rounded-2xl border border-brand/25">
-      {src ? <iframe src={src} title="Welcome to your free AI marketing consultation" className="h-full w-full" allow="fullscreen; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <div className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center"><span className="flex h-12 w-12 items-center justify-center rounded-full border border-brand/35 bg-brand/10 text-brand sm:h-20 sm:w-20"><Icon name="play" className="h-6 w-6 sm:h-8 sm:w-8" /></span><p className="text-sm leading-6 text-body sm:text-base">Your welcome video will appear here</p></div>}
+    <div className="video-frame relative overflow-hidden rounded-2xl border border-brand/25">
+      <video
+        ref={videoRef}
+        src="/welcome.mp4"
+        poster="/welcome-poster.jpg"
+        width={1922}
+        height={1080}
+        className="block h-auto w-full"
+        controls={started || failed}
+        playsInline
+        preload="none"
+        tabIndex={started || failed ? 0 : -1}
+        aria-label="Welcome message from Digital Nisal"
+        onPlaying={() => { setFailed(false); setStarted(true); }}
+        onError={() => setFailed(true)}
+      />
+      {!started && !failed && (
+        <button
+          type="button"
+          aria-label="Play welcome video"
+          onClick={playWelcome}
+          className="absolute left-1/2 top-1/2 grid h-12 w-[68px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[14px] bg-[#ff0033] shadow-lg transition-colors hover:bg-red-600"
+        >
+          <span aria-hidden="true" className="ml-1 border-y-[10px] border-l-[18px] border-y-transparent border-l-white" />
+        </button>
+      )}
+      {failed && <p role="status" className="p-3 text-center text-sm text-ink">Having trouble playing the video? <a className="underline" href="/welcome.mp4">Open the original video</a>.</p>}
     </div>
   );
 }

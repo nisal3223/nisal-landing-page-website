@@ -29,7 +29,18 @@
 .hero { background: radial-gradient(ellipse 58% 70% at 50% 24%, #c49b4718 0%, #c49b4706 55%, transparent 100%); }
 .hero-grid { background-image: linear-gradient(#e6bf7008 1px, transparent 1px), linear-gradient(90deg, #e6bf7008 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 50% 55% at center, #000, transparent); }
 .hero-enter { animation: hero-reveal 650ms ease-out both; }
-.hero-question { color: #f7dfaa; background: linear-gradient(110deg, #fff5d9 10%, #f3cc7b 75%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 12px #e6bf7029); }
+.hero-question {
+  color: #fff4db;
+  font-size: clamp(1.7rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.hero-question-accent {
+  color: #f4ca78;
+  font-weight: 800;
+  text-shadow: 0 2px 22px #e6bf702c;
+}
 .primary-button { border: 1px solid #ffe8acb3; box-shadow: 0 0 24px #e6bf7026, 0 8px 26px -12px #e6bf7080, inset 0 1px 0 #fff8; transition: transform 200ms ease, box-shadow 250ms ease; }
 .primary-button::after { content: ""; pointer-events: none; position: absolute; z-index: -1; top: -65%; bottom: -65%; left: -60%; width: 36%; background: linear-gradient(90deg, transparent, #fff7, transparent); transform: translateX(0) rotate(22deg); animation: button-sheen 7s ease-in-out 1.4s infinite; }
 .primary-button:focus-visible { box-shadow: 0 0 32px #e6bf7040, 0 12px 30px -10px #e6bf7090; }
